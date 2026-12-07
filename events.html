@@ -87,7 +87,11 @@
       <p>Fill this in and we will email you within one working day to confirm. Nothing is
       charged through this form, and we will not add you to a mailing list.</p>
 
-      <form class="request-form" action="#" method="post">
+      <p id="prefill-notice" class="prefill-notice" hidden></p>
+
+      <form class="request-form" action="#" method="post" novalidate>
+
+        <p id="form-summary" class="form-summary" tabindex="-1" role="status" aria-live="polite"></p>
 
         <fieldset>
           <legend>Your details</legend>
@@ -95,11 +99,13 @@
           <p class="field">
             <label for="name">Full name</label>
             <input type="text" id="name" name="name" autocomplete="name" required>
+            <span class="field-error" id="name-error" role="alert"></span>
           </p>
 
           <p class="field">
             <label for="email">Email address</label>
             <input type="email" id="email" name="email" autocomplete="email" required>
+            <span class="field-error" id="email-error" role="alert"></span>
           </p>
         </fieldset>
 
@@ -120,6 +126,7 @@
               <option value="workshop-sleep">Workshop: Breath and Sleep</option>
               <option value="workshop-chair">Workshop: Chair Yoga Intensive</option>
             </select>
+            <span class="field-error" id="interest-error" role="alert"></span>
           </p>
 
           <p class="field">
@@ -131,6 +138,7 @@
               <option value="returning">I practiced before and am coming back</option>
               <option value="regular">I practice regularly</option>
             </select>
+            <span class="field-error" id="experience-error" role="alert"></span>
           </p>
         </fieldset>
 
@@ -154,6 +162,7 @@
             <label for="phone">Phone number <span class="optional">(only if you chose
             phone or text)</span></label>
             <input type="tel" id="phone" name="phone" autocomplete="tel">
+            <span class="field-error" id="phone-error" role="alert"></span>
           </p>
         </fieldset>
 
@@ -188,6 +197,10 @@
       <p><a href="events.html">Request a spot</a></p>
     </div>
   </footer>
+
+  <script src="js/classes-data.js"></script>
+  <script src="js/saved-classes.js"></script>
+  <script src="js/form-validation.js"></script>
 
 </body>
 </html>

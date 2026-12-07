@@ -468,3 +468,174 @@ textarea { resize: vertical; }
   }
 
 }
+
+/* ==================================================================
+   CLASS FINDER (Classes page)
+   Added in Touchstone 4 alongside the JavaScript feature. Everything
+   below is new; nothing above it was changed.
+   ================================================================== */
+
+/* The three dropdowns stack on a phone and sit in a row once there
+   is width for them, using the same Flexbox approach as the rest of
+   the site. */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0 var(--gap);
+  background-color: var(--cream);
+  border: 1px solid rgba(44, 74, 62, 0.22);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.filters .field { max-width: none; }
+
+.filters select { width: 100%; }
+
+.field-action { justify-content: flex-end; }
+
+.button-quiet {
+  background-color: transparent;
+  color: var(--forest);
+  border: 2px solid var(--forest);
+}
+
+.button-quiet:hover,
+.button-quiet:focus {
+  background-color: var(--forest);
+  color: var(--cream);
+  border-color: var(--forest);
+}
+
+/* The live count above the results. aria-live announces it, so this
+   is only the visual half. */
+.result-count {
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 0.9rem;
+}
+
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.session {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(44, 74, 62, 0.22);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+}
+
+/* A saved class is marked with a tinted background rather than only
+   by its button text, so the list reads at a glance. */
+.session-saved { background-color: #EFF3F0; }
+
+.session h3 { margin-bottom: 0.25rem; }
+
+.session p { margin-bottom: 0.6rem; }
+
+.session-empty {
+  background-color: var(--cream);
+  font-style: italic;
+}
+
+.save-button {
+  background-color: transparent;
+  color: var(--clay);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  border: 1px solid var(--clay);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+
+.save-button:hover,
+.save-button:focus {
+  background-color: var(--clay);
+  color: #FFFFFF;
+}
+
+.saved-panel {
+  background-color: var(--cream);
+  border-left: 4px solid var(--forest);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.saved-panel h3 { margin-bottom: 0.4rem; }
+
+.saved-panel ul { margin: 0 0 0.7rem; padding-left: 1.1rem; }
+
+.saved-panel li { margin-bottom: 0.2rem; }
+
+/* ==================================================================
+   FORM VALIDATION FEEDBACK (Events page)
+   ================================================================== */
+
+/* Sits directly under the field it belongs to and stays empty, and
+   therefore invisible, until JavaScript writes a message into it. */
+.field-error {
+  display: block;
+  color: #9A2B20;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 0;
+}
+
+.field-error:empty { display: none; }
+
+/* The field itself is outlined too, so the error is findable
+   without relying on colour alone. The selector is written with the
+   form in front of it because the plain input[type="..."] rules
+   further up are more specific than a lone class and would
+   otherwise win. */
+.request-form .field-invalid {
+  border: 2px solid #9A2B20;
+  background-color: #FDF6F5;
+}
+
+.form-summary { margin: 0 0 1rem; font-weight: 600; }
+
+.form-summary:empty { display: none; }
+
+.form-summary-error {
+  color: #9A2B20;
+  border-left: 4px solid #9A2B20;
+  padding: 0.6rem 0 0.6rem 0.9rem;
+}
+
+.form-summary-ok {
+  color: var(--forest);
+  border-left: 4px solid var(--forest);
+  padding: 0.6rem 0 0.6rem 0.9rem;
+}
+
+.prefill-notice {
+  background-color: var(--sand);
+  border-left: 4px solid var(--clay);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.98rem;
+  margin-bottom: 1.25rem;
+}
+
+.prefill-notice[hidden] { display: none; }
+
+@media (min-width: 48em) {
+
+  .filters { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+
+  .filters .field { flex: 1 1 11rem; }
+
+  .field-action { flex: 0 0 auto; margin-bottom: 1rem; }
+
+}

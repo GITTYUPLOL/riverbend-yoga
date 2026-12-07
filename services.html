@@ -74,7 +74,61 @@
       </div>
     </section>
 
-    <section class="panel panel-tinted">
+
+    <section class="panel panel-tinted" id="class-finder">
+      <h2>Find a class that fits your week</h2>
+      <p>Tell us what suits you and the list below updates as you choose. Save anything
+      that looks right and it will still be here next time you visit, and it will be
+      waiting for you on the request form.</p>
+
+      <div class="filters">
+        <p class="field">
+          <label for="filter-style">Class style</label>
+          <select id="filter-style">
+            <option value="all">Any style</option>
+            <option value="gentle">Gentle</option>
+            <option value="vinyasa">Vinyasa</option>
+            <option value="restorative">Restorative</option>
+            <option value="chair">Chair</option>
+          </select>
+        </p>
+        <p class="field">
+          <label for="filter-level">Your experience</label>
+          <select id="filter-level">
+            <option value="all">Any level</option>
+            <option value="new">New to yoga</option>
+            <option value="some">Some experience</option>
+            <option value="regular">Practicing regularly</option>
+          </select>
+        </p>
+        <p class="field">
+          <label for="filter-time">Time of day</label>
+          <select id="filter-time">
+            <option value="all">Any time</option>
+            <option value="morning">Morning</option>
+            <option value="midday">Midday</option>
+            <option value="evening">Evening</option>
+            <option value="weekend">Weekend</option>
+          </select>
+        </p>
+        <p class="field field-action">
+          <button type="button" id="filter-reset" class="button button-quiet">Reset</button>
+        </p>
+      </div>
+
+      <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+
+      <ul id="session-results" class="session-list"></ul>
+
+      <div id="saved-panel" class="saved-panel" hidden>
+        <h3>My list</h3>
+        <ul id="saved-list"></ul>
+        <p class="meta">Head to <a href="events.html">Request a spot</a> and we will fill
+        the first one in for you.</p>
+      </div>
+    </section>
+
+    <section class="panel">
       <h2>Private sessions</h2>
       <div class="feature">
         <img src="images/yoga-instructor_c.png"
@@ -144,6 +198,10 @@
       <p><a href="events.html">Request a spot</a></p>
     </div>
   </footer>
+
+  <script src="js/classes-data.js"></script>
+  <script src="js/saved-classes.js"></script>
+  <script src="js/class-finder.js"></script>
 
 </body>
 </html>
